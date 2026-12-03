@@ -2,12 +2,13 @@
   "name": "origin-claude-marketplace",
   "description": "Origin Digital's Claude Code plugin marketplace",
   "owner": { "name": "Origin Digital", "email": "bbarnett@origindigital.com" },
+  "allowCrossMarketplaceDependenciesOn": ["claude-plugins-official"],
   "plugins": [
     {
       "name": "github",
       "source": "./plugins/github",
       "description": "Skills for working with any GitHub repository. Requires gh CLI authenticated.",
-      "version": "0.5.0"
+      "version": "0.6.0"
     },
     {
       "name": "github-projects",
@@ -18,8 +19,19 @@
     {
       "name": "workflow",
       "source": "./plugins/workflow",
-      "description": "Human-AI augmented development lifecycle: specialist agents and a chained skill pipeline (brainstorm → build/feature → implement → fix) that drives features to completion, with the human involved only at kick-off and review.",
-      "version": "0.5.0"
+      "description": "A global harness that loads orchestrator rules into every session, with developer, devops, and reviewer agents and plan, PR review, and PR feedback skills.",
+      "version": "0.6.0"
+    },
+    {
+      "name": "avoid-ai-writing",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/conorbronsdon/avoid-ai-writing.git",
+        "path": "plugins/avoid-ai-writing",
+        "ref": "main",
+        "sha": "2b12691be47ba2270920bd210d08a44fdfe63929"
+      },
+      "description": "Third-party plugin (conorbronsdon/avoid-ai-writing, MIT license), pinned to one commit. Audits and rewrites prose to remove AI writing patterns. Installs as a dependency of workflow."
     }
   ]
 }

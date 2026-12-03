@@ -1,50 +1,72 @@
 # workflow
 
-A human-AI augmented development lifecycle for Claude Code. Specialist **agents** delegate tasks, supply domain expertise, and manage context; chained **skills** drive a feature from a rough idea to a pull request. The workflow constantly checks with the user on approach and asks questions to avoid incorrect assumptions, then runs off and drives a feature to completion on its own — involving the human only at kick-off and review.
+A global harness for Claude Code. When you install this plugin, every session in every project loads the workflow rules. You do not run an install script. You do not edit the project `CLAUDE.md`.
 
-The ultimate goal is to **build in parallel as much as possible**, accomplishing as much as possible with the human in the loop only at the start (kick-off/approval) and end (review before merge).
+This plugin replaces the old brainstorm, build, feature, implement, fix, and workflow-run pipeline.
 
-## The pipeline
+## Install
 
+```bash
+/plugin install workflow@origin-claude-marketplace
 ```
-Brainstorm  -->  Build / Feature  -->  Implement  -->  Fix  -->  PR review
+
+## What loads automatically
+
+A `SessionStart` hook runs `hooks/session-start.sh`. The script prints `WORKFLOW.md` into the session context. It runs on `startup`, `resume`, `clear`, and `compact`. The script replaces `${CLAUDE_PLUGIN_ROOT}` in the text with the real plugin path. The orchestrator can then read the rules, patterns, and playbooks on demand.
+
+Project facts (commands, stack, layout) stay in the project `CLAUDE.md` and `.claude/rules/`.
+
+## The loop
+
+One ticket is one branch is one PR.
+
+1. Pick up the ticket.
+2. Branch.
+3. Plan with `/workflow:ms-plan`. The human approves the plan.
+4. Ask the human only when a wrong guess costs real rework.
+5. Implement with `workflow:developer` subagents.
+6. Test with the project check command.
+7. Fix the root cause of each failure.
+8. Review yourself with `/simplify`. Update the living docs.
+9. Create the PR.
+10. Fix CI.
+11. Start a fresh review with `workflow:reviewer` and `/workflow:pr-review`.
+12. Hand off to the human.
+13. Work the human feedback with `/workflow:fetch-pr-review`.
+
+The human merges. The orchestrator never merges.
+
+## Contents
+
+| Type | Name | Purpose |
+| --- | --- | --- |
+| Agent | `workflow:developer` | Implements, debugs, and tests code from a brief. Runs on Sonnet. |
+| Agent | `workflow:devops` | Starts and stops the app locally. Checks ports first. Reads CI state. Never deploys. Runs on Sonnet. |
+| Agent | `workflow:reviewer` | Reviews a PR in a fresh context. Runs on Opus. |
+| Skill | `/workflow:ms-plan` | Presents a plan in chat for approval before any change. |
+| Skill | `/workflow:pr-review` | Reviews a PR in seven dimensions and returns ranked findings. |
+| Skill | `/workflow:fetch-pr-review` | Fetches unresolved review threads on your PR and works through them. |
+| Rule | `rules/writing.md` | STE for replies. No AI writing patterns elsewhere. |
+| Rule | `rules/ui.md` | UI quality, states, and definition of done. |
+| Pattern | `patterns/auth-msal-entra.md` | Sign-in with MSAL and Entra ID. |
+| Pattern | `patterns/github-vars-iac.md` | GitHub variables, secrets, deploys, and Bicep. |
+| Playbook | `playbooks/corporate-vnet.md` | Environments in a corporate VNet. |
+
+## Dependencies
+
+Both plugins install automatically with `workflow`:
+
+- `avoid-ai-writing`. This marketplace lists it from `conorbronsdon/avoid-ai-writing` (MIT license). It is pinned to one commit. To update it, change the `sha` in `.claude-plugin/marketplace.json`.
+- `frontend-design` from the `claude-plugins-official` marketplace. Claude Code adds that marketplace by default. If it is missing, run this command once:
+
+```bash
+/plugin marketplace add anthropics/claude-plugins-official
 ```
 
-## Skills
+## Recommended model
 
-| Skill          | Description                                                                                                  |
-| -------------- | ------------------------------------------------------------------------------------------------------------ |
-| `brainstorm`   | Turns rough ideas into approved business-level plans via competitive research and requirement writing        |
-| `build`        | Creates a new greenfield application or solution from scratch; orchestrates brainstorm, feature, and implement |
-| `feature`      | Designs and plans a feature on top of an existing application, then hands off to implement                    |
-| `implement`    | Writes the code via Developer subagents, in parallel where possible; tests, fixes, and iterates              |
-| `fix`          | Diagnoses and corrects a failed implementation or existing bug, then updates memory to prevent recurrence    |
-| `workflow-run` | Runs the whole pipeline autonomously, from backlog item to PR                                                |
-
-## Agents
-
-| Agent                | Model | Role                                                                                       |
-| -------------------- | ----- | ------------------------------------------------------------------------------------------ |
-| `architect`          | Opus  | Designs applications and features; produces implementation plans for the Developer         |
-| `developer`          | Sonnet | Implements code from the Architect's plans or direct instruction                          |
-| `devops`             | Sonnet | Builds, runs, deploys, and manages applications locally and in deployment                  |
-| `project-manager`    | Sonnet | Git operations, backlog/kanban management, PR creation, processing transcripts into stories |
-| `researcher-claude`  | Haiku | Gathers information and a second opinion from a different Claude model                      |
-| `researcher-copilot` | Haiku | Gathers an independent perspective by prompting GitHub Copilot in headless mode            |
-
-## Principles
-
-[`principles.md`](./principles.md) holds the guiding principles every agent and skill obeys — **No Tech Debt**, **Minimum Necessary Change**, **Architecture & Development Requirements**, **User Stories**, and the **Workflow** rules. Each agent and skill reads it before acting.
-
-> **Optional — orchestrator-level enforcement:** plugins cannot write to your memory, so these principles bind the plugin's agents and skills but not your top-level Orchestrator session. To have the Orchestrator obey them too, copy the contents of `principles.md` into your project or global `CLAUDE.md`.
+The orchestrator must run on the latest Opus. A plugin cannot set the session model. Run `/model opus`, or set `"model": "opus"` in your settings.
 
 ## Requirements
 
-- [Claude Code](https://claude.ai/code) installed.
-- `gh` CLI authenticated — for GitHub-integrated story/PR management (the `project-manager` agent).
-- **Optional:** Docker / Docker Desktop — used where the project is containerized; the workflow falls back to the project's build/run setup otherwise.
-- **Optional:** GitHub Copilot CLI (`copilot`) — required only by the `researcher-copilot` agent.
-
-## PR review
-
-This plugin focuses on the build pipeline. For working reviewer comments on an open PR, install the [`github`](../github) plugin, which provides the `fetch-pr-review` skill.
+- `gh` CLI, authenticated.

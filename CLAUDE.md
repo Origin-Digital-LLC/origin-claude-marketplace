@@ -16,6 +16,7 @@ plugins/
   <plugin-name>/
     .claude-plugin/plugin.json    # Plugin manifest (name, version, components)
     README.md                     # User-facing docs
+    hooks/                        # Optional: hooks.json and scripts (for example SessionStart)
     skills/
       <skill-name>/
         SKILL.md                  # Skill definition — frontmatter + instructions
@@ -69,3 +70,13 @@ Skills for repos that use GitHub Projects as their issue tracker. Includes:
 - **tech-review** — same pattern but from an architecture/engineering angle (reads relevant backend code before commenting)
 
 Requires: `gh` CLI authenticated, repository must use GitHub Projects.
+
+### `workflow`
+
+A global harness for every session. A `SessionStart` hook (`hooks/hooks.json`) runs `hooks/session-start.sh`, which prints `WORKFLOW.md` into the session context and replaces `${CLAUDE_PLUGIN_ROOT}` with the real plugin path. Includes:
+
+- **Agents** — `workflow:developer`, `workflow:devops`, `workflow:reviewer`
+- **Skills** — `/workflow:ms-plan` (plan before change), `/workflow:pr-review` (fresh-context PR review), `/workflow:fetch-pr-review` (work through review threads)
+- **Reference files** — `rules/`, `patterns/`, `playbooks/`, read on demand through `${CLAUDE_PLUGIN_ROOT}` paths
+
+Depends on `avoid-ai-writing` (listed in this marketplace) and `frontend-design@claude-plugins-official` (allowed in `marketplace.json` through `allowCrossMarketplaceDependenciesOn`). The marketplace also lists `avoid-ai-writing` from a pinned `git-subdir` source. To bump it, change the `sha`. Requires: `gh` CLI authenticated. Replaces the old brainstorm/build/feature/implement/fix/workflow-run pipeline.

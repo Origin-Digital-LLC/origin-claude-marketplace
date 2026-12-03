@@ -25,19 +25,22 @@ Skills for repos that use GitHub Projects for issue tracking. Requires `gh` CLI 
 
 ### [workflow](./plugins/workflow)
 
-A human-AI augmented development lifecycle: specialist agents plus a chained skill pipeline that drives a feature from a rough idea to a PR. Ships **agents** and a shared **principles** doc, not just skills.
+A global harness. A `SessionStart` hook loads the orchestrator rules into every session of every project, with no install script. Replaces the old brainstorm, build, feature, implement, fix, and workflow-run pipeline.
 
 | Component | Name | Description |
 | --------- | ---- | ----------- |
-| Skill | `brainstorm`   | Turns rough ideas into approved business-level plans via research and requirement writing |
-| Skill | `build`        | Creates a new greenfield application from scratch; orchestrates brainstorm, feature, implement |
-| Skill | `feature`      | Designs and plans a feature on an existing application, then hands off to implement |
-| Skill | `implement`    | Writes code via Developer subagents in parallel; tests, fixes, and iterates |
-| Skill | `fix`          | Diagnoses and corrects a failed implementation or bug, then updates memory |
-| Skill | `workflow-run` | Runs the whole pipeline autonomously, from backlog item to PR |
-| Agent | `architect`, `developer`, `devops`, `project-manager`, `researcher-claude`, `researcher-copilot` | Specialist subagents the skills delegate to |
+| Hook | `SessionStart` | Loads `WORKFLOW.md` (the 13-step loop, hard stops, and principles) into the session context |
+| Agent | `workflow:developer`, `workflow:devops`, `workflow:reviewer` | Implements code, runs the app locally, and reviews a PR in a fresh context |
+| Skill | `/workflow:ms-plan` | Presents a plan in chat for approval before any change |
+| Skill | `/workflow:pr-review` | Reviews a PR and returns ranked findings |
+| Skill | `/workflow:fetch-pr-review` | Fetches and works through unresolved review threads on your PR |
+| Reference | `rules/`, `patterns/`, `playbooks/` | Writing and UI rules, Entra sign-in and GitHub IaC patterns, corporate VNet playbook |
 
-Optional: `gh` CLI (GitHub story/PR management), Docker (used where the project is containerized), and the GitHub Copilot CLI (only for `researcher-copilot`).
+Dependencies install automatically: `avoid-ai-writing` (from this marketplace) and `frontend-design` (`claude-plugins-official`). Requires `gh` CLI authenticated. Run `/model opus` for the orchestrator.
+
+### avoid-ai-writing
+
+A third-party plugin from `conorbronsdon/avoid-ai-writing` (MIT license), pinned to one commit. This marketplace lists it as a dependency of `workflow`. You do not install it by hand.
 
 ## Installation
 

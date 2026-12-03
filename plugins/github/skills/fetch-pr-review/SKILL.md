@@ -13,12 +13,12 @@ Fetch and contextualize reviewer feedback on your own PR, triage by severity, an
 
 ## Step 0: Resolve PR Number
 
-If `$ARGUMENTS` was provided, use it directly as the PR number.
+If `$ARGUMENTS` was provided, use it as the PR number. Set `PR_NUMBER` to that value.
 
 Otherwise, detect it from the current branch:
 
 ```bash
-gh pr view --json number -q .number
+PR_NUMBER=$(gh pr view --json number -q .number)
 ```
 
 If this fails (no PR exists for the current branch), ask the user for the PR number before continuing.
@@ -60,7 +60,7 @@ gh api graphql -F owner="$OWNER" -F repo="$REPO" -f query='
 Also fetch general PR conversation comments (these don't have resolution status):
 
 ```bash
-gh api repos/{owner}/{repo}/issues/$ARGUMENTS/comments \
+gh api repos/{owner}/{repo}/issues/$PR_NUMBER/comments \
   --jq '.[] | {id: .id, body: .body, user: .user.login}'
 ```
 
@@ -110,14 +110,14 @@ Don't batch all changes before replying. Reply as you go so reviewers know what'
 Reply directly on the inline comment thread — not as a top-level PR comment:
 
 ```bash
-gh api repos/{owner}/{repo}/pulls/$ARGUMENTS/comments/{comment_id}/replies \
+gh api repos/{owner}/{repo}/pulls/$PR_NUMBER/comments/{comment_id}/replies \
   -f body="Fixed — [brief description of what changed]"
 ```
 
 For a response to a PR-level review:
 
 ```bash
-gh pr comment $ARGUMENTS --body "..."
+gh pr comment $PR_NUMBER --body "..."
 ```
 
 ---
