@@ -75,4 +75,5 @@ Specs (`plans/`) and wireframes (`wireframes/`) describe the product when the pr
 | UI quality and brand compliance | `${CLAUDE_PLUGIN_ROOT}/rules/ui.md` |
 | Sign-in with MSAL and Entra ID | `${CLAUDE_PLUGIN_ROOT}/patterns/auth-msal-entra.md` |
 | GitHub variables, secrets, deploy, Bicep | `${CLAUDE_PLUGIN_ROOT}/patterns/github-vars-iac.md` |
-| Corporate VNet environments | `${CLAUDE_PLUGIN_ROOT}/playbooks/corporate-vnet.md` |
+
+The session start lists the available playbooks. Read one when the task matches its scope.

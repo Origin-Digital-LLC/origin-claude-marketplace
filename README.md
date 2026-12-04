@@ -34,7 +34,7 @@ A global harness. A `SessionStart` hook loads the orchestrator rules into every 
 | Skill | `/workflow:ms-plan` | Presents a plan in chat for approval before any change |
 | Skill | `/workflow:pr-review` | Reviews a PR and returns ranked findings |
 | Skill | `/workflow:fetch-pr-review` | Fetches and works through unresolved review threads on your PR |
-| Reference | `rules/`, `patterns/`, `playbooks/` | Writing and UI rules, Entra sign-in and GitHub IaC patterns, corporate VNet playbook |
+| Reference | `rules/`, `patterns/`, `playbooks/` | Writing and UI rules, Entra sign-in and GitHub IaC patterns, generic playbooks |
 
 Dependencies install automatically: `avoid-ai-writing` (from this marketplace) and `frontend-design` (`claude-plugins-official`). Requires `gh` CLI authenticated. Run `/model opus` for the orchestrator.
 

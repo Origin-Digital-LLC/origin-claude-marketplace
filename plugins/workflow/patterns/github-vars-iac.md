@@ -34,8 +34,8 @@ One GitHub Environment per deploy target: `dev`, `uat`, `staging`, `prod`. Each 
 - Always run `az deployment group what-if` before `create`. Read the what-if for deletes and replaces.
 - Resource names follow one convention, built from the environment name. Do not hard-code an environment in a name.
 - Our template owns Key Vault, Log Analytics, App Insights, Storage, Container Registry, Azure SQL, AI Foundry, and their role assignments.
-- The infrastructure team owns the VNet, subnets, private endpoints, DNS, the Container Apps environment, the apps, the job, domains, and certificates. Never add these to Bicep. See `playbooks/corporate-vnet.md` in the workflow plugin.
-- A new setting for an infra-owned resource goes through the infra team or an `az containerapp ...` step in a deploy workflow. It never goes into the template.
+- If a playbook covers the target environment, follow its ownership split. Keep resources that other teams own out of Bicep.
+- A new setting for a resource that another team owns goes through that team or an `az containerapp ...` step in a deploy workflow. It never goes into the template.
 
 ## When you add a setting, variable, or secret
 
