@@ -40,7 +40,7 @@ Ask the human before any of these. Approval for one action does not cover the ne
 - Set GitHub variables or secrets (`gh variable set`, `gh secret set`). Tell the human the name, the value source, and the Environment instead.
 - Run a destructive git command (`reset --hard`, `clean`, force push) on work you did not just create.
 - Change a database that is not local or a throwaway test database.
-- Send data to an outside service. Treat case and client data as confidential.
+- Send data to an outside service. Treat client data as confidential.
 
 ## Subagent rules
 

@@ -33,7 +33,7 @@ Go through each one. Say "no findings" when a dimension is clean.
 - A read or write that does not check that the caller owns the record (data from another user or client).
 - Input that is not validated. Injection of SQL, paths, or commands.
 - A secret, token, or client data in a log, a response, an error message, or the repo.
-- A new dependency. Check that it is needed and that `npm audit` and the lock check pass.
+- A new dependency. Check that it is needed and that the audit of the package manager and the lock check pass.
 - Cookie, CORS, or redirect settings that are looser than before.
 
 **3. Code duplication**
