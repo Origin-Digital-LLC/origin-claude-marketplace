@@ -73,7 +73,7 @@ Requires: `gh` CLI authenticated, repository must use GitHub Projects.
 
 ### `workflow`
 
-A global harness for every session. A `SessionStart` hook (`hooks/hooks.json`) runs `hooks/session-start.sh`, which prints `WORKFLOW.md` into the session context and replaces `${CLAUDE_PLUGIN_ROOT}` with the real plugin path. Includes:
+A global harness for every session. A `SessionStart` hook (`hooks/hooks.json`) runs `hooks/session-start.sh`, which prints `WORKFLOW.md` into the session context and replaces `${CLAUDE_PLUGIN_ROOT}` with the real plugin path. The hook also lists playbooks from the plugin `playbooks/` directory and from `~/.claude/workflow/playbooks/` (override with `WORKFLOW_PLAYBOOKS_DIR`). Includes:
 
 - **Agents** — `workflow:developer`, `workflow:devops`, `workflow:reviewer`
 - **Skills** — `/workflow:ms-plan` (plan before change), `/workflow:pr-review` (fresh-context PR review), `/workflow:fetch-pr-review` (work through review threads)

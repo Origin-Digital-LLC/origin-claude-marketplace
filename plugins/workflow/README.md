@@ -12,7 +12,7 @@ This plugin replaces the old brainstorm, build, feature, implement, fix, and wor
 
 ## What loads automatically
 
-A `SessionStart` hook runs `hooks/session-start.sh`. The script prints `WORKFLOW.md` into the session context. It runs on `startup`, `resume`, `clear`, and `compact`. The script replaces `${CLAUDE_PLUGIN_ROOT}` in the text with the real plugin path. The orchestrator can then read the rules, patterns, and playbooks on demand.
+A `SessionStart` hook runs `hooks/session-start.sh`. The script prints `WORKFLOW.md` into the session context. It runs on `startup`, `resume`, `clear`, and `compact`. The script replaces `${CLAUDE_PLUGIN_ROOT}` in the text with the real plugin path. The script also lists the available playbooks, with their paths. The orchestrator can then read the rules, patterns, and playbooks on demand.
 
 Project facts (commands, stack, layout) stay in the project `CLAUDE.md` and `.claude/rules/`.
 
@@ -50,7 +50,19 @@ The human merges. The orchestrator never merges.
 | Rule | `rules/ui.md` | UI quality, states, and definition of done. |
 | Pattern | `patterns/auth-msal-entra.md` | Sign-in with MSAL and Entra ID. |
 | Pattern | `patterns/github-vars-iac.md` | GitHub variables, secrets, deploys, and Bicep. |
-| Playbook | `playbooks/corporate-vnet.md` | Environments in a corporate VNet. |
+| Playbooks | `playbooks/` | A template and a README for playbooks. Put local playbooks in `~/.claude/workflow/playbooks/`. |
+
+## Playbooks
+
+A playbook is a step-by-step guide for one recurring environment or operation that is specific to a client or setup. Keep client playbooks outside the plugin, in `~/.claude/workflow/playbooks/`. The session start hook lists them with the playbooks in the plugin.
+
+To use a different directory, set the `WORKFLOW_PLAYBOOKS_DIR` environment variable.
+
+```bash
+mkdir -p ~/.claude/workflow/playbooks && cp my-playbook.md ~/.claude/workflow/playbooks/
+```
+
+To start a new playbook, copy `playbooks/_template.md`. See `playbooks/README.md` for the file rules.
 
 ## Dependencies
 

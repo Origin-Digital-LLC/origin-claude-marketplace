@@ -40,7 +40,7 @@ Ask the human before any of these. Approval for one action does not cover the ne
 - Set GitHub variables or secrets (`gh variable set`, `gh secret set`). Tell the human the name, the value source, and the Environment instead.
 - Run a destructive git command (`reset --hard`, `clean`, force push) on work you did not just create.
 - Change a database that is not local or a throwaway test database.
-- Send data to an outside service. Treat case and client data as confidential.
+- Send data to an outside service. Treat client data as confidential.
 
 ## Subagent rules
 
@@ -75,4 +75,5 @@ Specs (`plans/`) and wireframes (`wireframes/`) describe the product when the pr
 | UI quality and brand compliance | `${CLAUDE_PLUGIN_ROOT}/rules/ui.md` |
 | Sign-in with MSAL and Entra ID | `${CLAUDE_PLUGIN_ROOT}/patterns/auth-msal-entra.md` |
 | GitHub variables, secrets, deploy, Bicep | `${CLAUDE_PLUGIN_ROOT}/patterns/github-vars-iac.md` |
-| Corporate VNet environments | `${CLAUDE_PLUGIN_ROOT}/playbooks/corporate-vnet.md` |
+
+The session start lists the available playbooks. Read one when the task matches its scope.
